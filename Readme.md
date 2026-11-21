@@ -225,4 +225,30 @@
   ![Delete Order Item](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth4/xoa-1-mathang-khoi-donhang.png)
 
 
-  ## Bài thực hành số 5 (Report Service)
+---
+
+## Bài thực hành số 5 (Report Service)
+
+* **Lấy danh sách tất cả báo cáo đơn hàng (`GET /reports/orders`):**
+  ![Get All Order Reports](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/getds-tatca-baocao-donhang.png)
+
+* **Lấy chi tiết một báo cáo đơn hàng (`GET /reports/orders/{id}`):**
+  ![Get Order Report By ID](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/get-1-baocao-donhang.png)
+
+* **Tạo báo cáo đơn hàng mới (`POST /reports/orders`):**
+  ![Create Order Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/post-baocao-donhang.png)
+
+* **Xóa báo cáo đơn hàng (`DELETE /reports/orders/{id}`):**
+  ![Delete Order Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/xoa-baocao-donhang.png)
+
+* **Lấy danh sách tất cả báo cáo sản phẩm (`GET /reports/products`):**
+  ![Get All Product Reports](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/getds-tatca-baocao-sanpham.png)
+
+* **Lấy chi tiết một báo cáo sản phẩm (`GET /reports/products/{id}`):**
+  ![Get Product Report By ID](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/get-1-baocao-sanpham.png)
+
+* **Tạo báo cáo sản phẩm mới (`POST /reports/products`):**
+  ![Create Product Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/post-baocao-sanpham.png)
+
+* **Xóa báo cáo sản phẩm (`DELETE /reports/products/{id}`):**
+  ![Delete Product Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/xoa-baocao-sanpham.png)
