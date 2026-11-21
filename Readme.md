@@ -20,6 +20,11 @@
   ./mvnw spring-boot:run
   ```
 
+* **Chạy Report Service (BTH5 - Port 8083):**
+  ```bash
+  cd SOA-BTH/bth5/reportservice
+  ./mvnw spring-boot:run
+
 ---
 
 ## 2. Endpoints BTH2 - Auth Service (`http://localhost:8080`)
@@ -117,6 +122,47 @@
 * **`DELETE /order_items/{id}`** — Xóa mặt hàng khỏi đơn hàng
 
 
+## 5. Endpoints BTH5 - Report Service (`http://localhost:8083`)
+
+> **Lưu ý:** Tất cả API bên dưới đều yêu cầu Header `Authorization: Bearer <token>` (xác thực qua Auth Service cổng `8080`, lấy dữ liệu tồn kho từ Product Service cổng `8081` và dữ liệu bán hàng từ Order Service cổng `8082`).
+
+### Quản lý báo cáo đơn hàng (`/reports/orders`)
+
+* **`GET /reports/orders`** — Lấy danh sách tất cả báo cáo theo đơn hàng
+
+* **`GET /reports/orders/{id}`** — Lấy chi tiết báo cáo cho một đơn hàng theo ID
+
+* **`POST /reports/orders`** — Tạo báo cáo đơn hàng mới (tự động lấy doanh thu từ Order Service và tính lợi nhuận)
+  * Body (JSON):
+    ```json
+    {
+      "orderId": 1,
+      "totalCost": 20000000
+    }
+    ```
+
+* **`DELETE /reports/orders/{id}`** — Xóa báo cáo đơn hàng theo ID
+
+### Quản lý báo cáo sản phẩm (`/reports/products`)
+
+* **`GET /reports/products`** — Lấy danh sách tất cả báo cáo theo sản phẩm
+
+* **`GET /reports/products/{id}`** — Lấy chi tiết báo cáo cho một sản phẩm theo ID
+
+* **`POST /reports/products`** — Tạo báo cáo sản phẩm mới (thống kê tồn kho, số lượng đã bán, doanh thu, chi phí và lợi nhuận)
+  * Body (JSON) — Báo cáo sản phẩm gắn với báo cáo đơn hàng:
+    ```json
+    {
+      "orderReportId": 1,
+      "productId": 1,
+      "cost": 20000000
+    }
+    ```
+  * *(Hoặc bỏ `orderReportId` nếu muốn thống kê tổng hợp sản phẩm trên tất cả đơn hàng hợp lệ)*
+
+* **`DELETE /reports/products/{id}`** — Xóa báo cáo sản phẩm theo ID
+
+
 
 # Ảnh chụp màn hình
 
@@ -177,3 +223,6 @@
 
 * **Xóa mặt hàng khỏi đơn hàng (`DELETE /order_items/{id}`):**
   ![Delete Order Item](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth4/xoa-1-mathang-khoi-donhang.png)
+
+
+  ## Bài thực hành số 5 (Report Service)
