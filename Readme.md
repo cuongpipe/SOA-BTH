@@ -24,6 +24,18 @@
   ```bash
   cd SOA-BTH/bth5/reportservice
   ./mvnw spring-boot:run
+  ```
+
+---
+
+## Tài khoản mặc định (Auth Service - BTH2)
+
+Mật khẩu được mã hóa bằng **BCrypt** (lưu trong DB `auth_db.users`).
+
+| Username | Password (plain) |
+|---|---|
+| `cuong` | `123` |
+| `admin` | `123456` |
 
 ---
 

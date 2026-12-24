@@ -5,6 +5,7 @@ import com.example.jwt_demo.repository.UserRepository;
 import com.example.jwt_demo.service.JwtService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -19,12 +20,15 @@ public class AuthController {
     @Autowired
     private JwtService jwtService;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     // API Đăng ký nhanh dữ liệu mẫu để test
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Map<String, String> request) {
         User user = new User();
         user.setUserName(request.get("userName"));
-        user.setPassword(request.get("password"));
+        user.setPassword(passwordEncoder.encode(request.get("password")));
         userRepository.save(user);
         return ResponseEntity.ok("User registered successfully");
     }
@@ -36,8 +40,8 @@ public class AuthController {
         String password = request.get("password"); //[cite: 1]
 
         Optional<User> userOptional = userRepository.findByUserName(userName);
-        
-        if (userOptional.isPresent() && userOptional.get().getPassword().equals(password)) {
+
+        if (userOptional.isPresent() && passwordEncoder.matches(password, userOptional.get().getPassword())) {
             String token = jwtService.generateToken(userName); //[cite: 1]
             User user = userOptional.get();
             user.setToken(token); //[cite: 1]

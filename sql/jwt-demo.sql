@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
 
 -- Dữ liệu mẫu để test /login
 INSERT INTO users (user_name, password) VALUES
-('cuong', '123'),
-('admin', '123456');
+('cuong', '$2a$10$iDfQrb6kAvbR5hqLPlx5Z.EXepgogceqgsUqMpebxDOfihzqIrKTy'),
+('admin', '$2a$10$5bQROoyrlm68l9mf0qJ8COb4/LoV2.hRIg3rQxczWHgTJwC2uHMGS');
 
 SELECT * from users
