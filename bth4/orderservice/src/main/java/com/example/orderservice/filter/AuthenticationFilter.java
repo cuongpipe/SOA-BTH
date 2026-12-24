@@ -24,6 +24,23 @@ public class AuthenticationFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
         String authHeader = request.getHeader("Authorization");
 
+        // Cho phép preflight CORS (OPTIONS) không cần token
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            response.setHeader("Access-Control-Allow-Origin", "*");
+            response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+            response.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+            response.setStatus(HttpServletResponse.SC_OK);
+            return;
+        }
+
+        // Cho phép truy cập Swagger/OpenAPI không cần token
+        String path = request.getRequestURI();
+        if (path.startsWith("/swagger-ui/") || path.startsWith("/v3/api-docs")
+                || path.equals("/swagger-ui.html") || path.startsWith("/webjars/")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Thieu Token xac thuc");

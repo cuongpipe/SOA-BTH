@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>SOA Client - BTH6</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<h1>SOA Web Client</h1>
+<div id="auth">
+  <input id="user" placeholder="userName">
+  <input id="pass" type="password" placeholder="password">
+  <button onclick="login()">Đăng nhập</button>
+  <span id="authStatus"></span>
+</div>
+<h2>Sản phẩm</h2>
+<button onclick="loadProducts()">Tải sản phẩm</button>
+<table id="products"><thead><tr><th>ID</th><th>Tên</th><th>Giá</th><th>Tồn kho</th></tr></thead><tbody></tbody></table>
+<h2>Tạo đơn hàng</h2>
+<input id="custName" placeholder="Tên khách">
+<input id="custEmail" placeholder="Email">
+<input id="prodId" placeholder="Product ID">
+<input id="qty" type="number" placeholder="Số lượng">
+<button onclick="createOrder()">Tạo đơn</button>
+<h2>Đơn hàng</h2>
+<button onclick="loadOrders()">Tải đơn hàng</button>
+<div id="orders"></div>
+<h2>Báo cáo</h2>
+<button onclick="createOrderReport()">Tạo báo cáo đơn</button>
+<button onclick="createProductReport()">Tạo báo cáo SP</button>
+<button onclick="loadReports()">Xem báo cáo</button>
+<div id="reports"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

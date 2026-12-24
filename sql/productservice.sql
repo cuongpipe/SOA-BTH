@@ -1,4 +1,4 @@
--- Active: 1794755547425@@127.0.0.1@3306@product_db
+-- Active: 1793794551290@@127.0.0.1@3306@mysql
 -- Khởi tạo database và bảng dữ liệu cho Product Service (Bài TH3)
 CREATE DATABASE IF NOT EXISTS product_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE product_db;
