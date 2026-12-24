@@ -1,4 +1,4 @@
-# Hướng dẫn chạy & Danh sách API (BTH2, BTH3 & BTH4)
+# Hướng dẫn chạy & Danh sách API (BTH2, BTH3, BTH4, BTH5 & BTH6)
 
 ## 1. Cách chạy nhanh
 
@@ -25,6 +25,24 @@
   cd SOA-BTH/bth5/reportservice
   ./mvnw spring-boot:run
   ```
+
+* **Chạy BTH6 Web Client (Port 5500):**
+  ```bash
+  cd SOA-BTH/bth6/client
+  python -m http.server 5500
+  ```
+  Mở trình duyệt: `http://localhost:5500/`
+
+---
+
+## Swagger / OpenAPI UI
+
+| Service | Swagger UI |
+|---|---|
+| Auth Service (8080) | http://localhost:8080/swagger-ui/index.html |
+| Product Service (8081) | http://localhost:8081/swagger-ui/index.html |
+| Order Service (8082) | http://localhost:8082/swagger-ui/index.html |
+| Report Service (8083) | http://localhost:8083/swagger-ui/index.html |
 
 ---
 
@@ -262,5 +280,38 @@ Mật khẩu được mã hóa bằng **BCrypt** (lưu trong DB `auth_db.users`)
 * **Tạo báo cáo sản phẩm mới (`POST /reports/products`):**
   ![Create Product Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/post-baocao-sanpham.png)
 
-* **Xóa báo cáo sản phẩm (`DELETE /reports/products/{id}`):**
-  ![Delete Product Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth5/xoa-baocao-sanpham.png)
+## Bài thực hành số 6 (Web Client & Swagger)
+
+### Swagger UI (Auth Service)
+* **Swagger Auth Service — POST /login (HTTP 200 + JWT):**
+  ![Swagger Auth](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-auth-8080.png)
+* **Swagger Auth — Authorize modal (token filled):**
+  ![Swagger Auth Authorize](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-auth-authorize.png)
+* **Swagger Auth — GET /auth (HTTP 200 via fetch patch):**
+  ![Swagger Auth Check](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-auth-check.png)
+
+### Swagger UI (Product / Order / Report)
+* **Swagger Product Service — GET /products (HTTP 200 + JSON):**
+  ![Swagger Product](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-product-8081.png)
+* **Swagger Product — POST /products & PUT /products/{id} (HTTP 200 + JSON):**
+  ![Swagger Product Post/Put](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-product-post-put.png)
+* **Swagger Order Service — GET /orders (HTTP 200 + JSON):**
+  ![Swagger Order](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-order-8082.png)
+* **Swagger Order — POST /orders & PUT /orders/{id} status (HTTP 200 + JSON):**
+  ![Swagger Order Post/Put](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-order-post.png)
+* **Swagger Report Service — GET /reports/orders (HTTP 200 + JSON):**
+  ![Swagger Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-report-8083.png)
+* **Swagger Report — GET /reports/products (HTTP 200 + JSON):**
+  ![Swagger Report Products](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-report-products.png)
+
+### Web Client (BTH6)
+* **Đăng nhập lấy JWT Token:**
+  ![Login JWT](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/dang-nhap-lay-jwt.png)
+* **Danh sách sản phẩm:**
+  ![Product List](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/danh-sach-san-pham.png)
+* **Tạo đơn hàng và trừ kho:**
+  ![Create Order](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/tao-don-hang-va-tru-kho.png)
+* **Cập nhật trạng thái đơn hàng:**
+  ![Update Order Status](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/cap-nhat-trang-thai-don-hang.png)
+* **Tạo và xem báo cáo:**
+  ![Create View Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/tao-va-xem-bao-cao.png)
