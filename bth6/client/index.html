@@ -2,34 +2,143 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>SOA Client - BTH6</title>
+<title>SOA Sales Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<h1>SOA Web Client</h1>
-<div id="auth">
-  <input id="user" placeholder="userName">
-  <input id="pass" type="password" placeholder="password">
-  <button onclick="login()">Đăng nhập</button>
-  <span id="authStatus"></span>
+<!-- LOGIN -->
+<div id="loginView" class="center-wrap">
+  <div class="login-panel">
+    <div class="login-eyebrow">SOA · Sales Manager</div>
+    <h1 class="login-title">Đăng nhập</h1>
+    <p class="login-sub">Quản lý bán hàng · Auth Service 8080</p>
+    <label for="user">Tài khoản</label>
+    <input id="user" placeholder="cuong" autocomplete="username">
+    <label for="pass">Mật khẩu</label>
+    <input id="pass" type="password" placeholder="••••••" autocomplete="current-password">
+    <button class="btn-primary" onclick="login()">Đăng nhập</button>
+    <span id="authStatus"></span>
+    <div class="login-switch">Chưa có tài khoản? <a href="#" onclick="showRegister();return false;">Đăng ký</a></div>
+  </div>
 </div>
-<h2>Sản phẩm</h2>
-<button onclick="loadProducts()">Tải sản phẩm</button>
-<table id="products"><thead><tr><th>ID</th><th>Tên</th><th>Giá</th><th>Tồn kho</th></tr></thead><tbody></tbody></table>
-<h2>Tạo đơn hàng</h2>
-<input id="custName" placeholder="Tên khách">
-<input id="custEmail" placeholder="Email">
-<input id="prodId" placeholder="Product ID">
-<input id="qty" type="number" placeholder="Số lượng">
-<button onclick="createOrder()">Tạo đơn</button>
-<h2>Đơn hàng</h2>
-<button onclick="loadOrders()">Tải đơn hàng</button>
-<div id="orders"></div>
-<h2>Báo cáo</h2>
-<button onclick="createOrderReport()">Tạo báo cáo đơn</button>
-<button onclick="createProductReport()">Tạo báo cáo SP</button>
-<button onclick="loadReports()">Xem báo cáo</button>
-<div id="reports"></div>
+
+<div id="registerView" class="center-wrap hidden">
+  <div class="login-panel">
+    <div class="login-eyebrow">SOA · Đăng ký</div>
+    <h1 class="login-title">Tạo tài khoản</h1>
+    <label for="regUser">Tài khoản</label>
+    <input id="regUser" placeholder="userName">
+    <label for="regPass">Mật khẩu</label>
+    <input id="regPass" type="password" placeholder="password">
+    <button class="btn-primary btn-block" onclick="register()">Đăng ký</button>
+    <span id="regStatus"></span>
+    <div class="login-switch"><a href="#" onclick="showLoginView();return false;">Quay lại đăng nhập</a></div>
+  </div>
+</div>
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="brand">SOA <span class="brand-mark">Sales</span></div>
+    <nav class="menu">
+      <button class="menu-btn active" data-tab="sales">Bán hàng</button>
+      <button class="menu-btn" data-tab="orders">Đơn hàng</button>
+      <button class="menu-btn" data-tab="reports">Báo cáo</button>
+    </nav>
+    <div class="user-area">
+      <span class="user-name" id="userBadge"></span>
+      <button class="btn-ghost" onclick="logout()">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Bán hàng -->
+    <section id="tab-sales" class="tab-pane active">
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Sản phẩm</h2>
+            <button class="btn-ghost btn-sm" onclick="loadProducts()">Tải lại</button>
+          </div>
+          <table class="data-table" id="products">
+            <thead><tr><th class="col-id">ID</th><th>Tên</th><th class="col-num">Giá</th><th class="col-num">Tồn kho</th><th class="col-action"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>Đơn hàng mới</h2>
+          <div id="cart" class="cart"></div>
+          <div class="total-line"><span>Tổng tiền</span><strong id="cartTotal">0 đ</strong></div>
+          <div class="field"><label>Tên khách hàng</label><input id="custName" placeholder="Nguyễn Văn A"></div>
+          <div class="field"><label>Email</label><input id="custEmail" placeholder="email@example.com"></div>
+          <button class="btn-primary btn-block" onclick="createOrder()">Tạo đơn hàng</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Đơn hàng -->
+    <section id="tab-orders" class="tab-pane">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Đơn hàng</h2>
+          <button class="btn-ghost btn-sm" onclick="loadOrders()">Tải lại</button>
+        </div>
+        <table class="data-table" id="orders">
+          <thead><tr><th class="col-id">Mã đơn</th><th>Khách hàng</th><th>Email</th><th class="col-num">Tổng tiền</th><th>Trạng thái</th><th class="col-action">Thao tác</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Báo cáo -->
+    <section id="tab-reports" class="tab-pane">
+      <div class="kpi-strip">
+        <div class="kpi"><span class="kpi-label">Tổng đơn hàng</span><span class="kpi-value" id="kpiOrders">0</span></div>
+        <div class="kpi"><span class="kpi-label">Tổng doanh thu</span><span class="kpi-value" id="kpiRev">0 đ</span></div>
+        <div class="kpi"><span class="kpi-label">Tổng chi phí</span><span class="kpi-value" id="kpiCost">0 đ</span></div>
+        <div class="kpi"><span class="kpi-label">Tổng lợi nhuận</span><span class="kpi-value" id="kpiProfit">0 đ</span></div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h2>Tạo báo cáo đơn hàng</h2>
+          <div class="field"><label>Đơn hàng</label><select id="orderReportId"></select></div>
+          <div class="field"><label>Chi phí / Giá gốc</label><input id="orderCost" type="number" placeholder="Nhập chi phí"></div>
+          <button class="btn-primary" onclick="createOrderReport()">Tạo báo cáo</button>
+        </div>
+        <div class="panel">
+          <h2>Tạo báo cáo sản phẩm</h2>
+          <div class="field"><label>Sản phẩm</label><select id="productReportId"></select></div>
+          <div class="field"><label>Chi phí / Giá gốc</label><input id="productCost" type="number" placeholder="Nhập chi phí"></div>
+          <button class="btn-primary" onclick="createProductReport()">Tạo báo cáo</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Báo cáo theo đơn hàng</h2><button class="btn-ghost btn-sm" onclick="loadReports()">Tải lại</button></div>
+        <table class="data-table" id="orderReports">
+          <thead><tr><th class="col-id">ID</th><th class="col-id">Order ID</th><th class="col-num">Doanh thu</th><th class="col-num">Chi phí</th><th class="col-num">Lợi nhuận</th><th class="col-action"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Báo cáo theo sản phẩm</h2></div>
+        <table class="data-table" id="productReports">
+          <thead><tr><th class="col-id">ID</th><th>Sản phẩm</th><th class="col-num">Đã bán</th><th class="col-num">Tồn kho</th><th class="col-num">Doanh thu</th><th class="col-num">Chi phí</th><th class="col-num">Lợi nhuận</th><th class="col-action"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modalTitle">Chi tiết</h3><button class="btn-ghost btn-sm" onclick="closeModal()">Đóng</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
 <script src="js/app.js"></script>
 </body>
 </html>

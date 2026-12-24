@@ -305,13 +305,11 @@ Mật khẩu được mã hóa bằng **BCrypt** (lưu trong DB `auth_db.users`)
   ![Swagger Report Products](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/swagger/swagger-report-products.png)
 
 ### Web Client (BTH6)
-* **Đăng nhập lấy JWT Token:**
-  ![Login JWT](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/dang-nhap-lay-jwt.png)
-* **Danh sách sản phẩm:**
-  ![Product List](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/danh-sach-san-pham.png)
-* **Tạo đơn hàng và trừ kho:**
-  ![Create Order](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/tao-don-hang-va-tru-kho.png)
-* **Cập nhật trạng thái đơn hàng:**
-  ![Update Order Status](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/cap-nhat-trang-thai-don-hang.png)
-* **Tạo và xem báo cáo:**
-  ![Create View Report](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/tao-va-xem-bao-cao.png)
+* **Đăng nhập:**
+  ![Login](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/dang-nhap.png)
+* **Bán hàng:**
+  ![Ban hang](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/ban-hang.png)
+* **Đơn hàng:**
+  ![Don hang](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/don-hang.png)
+* **Báo cáo:**
+  ![Bao cao](https://github.com/cuongpipe/SOA-BTH/blob/main/sreenshoot/bth6/client/bao-cao.png)
